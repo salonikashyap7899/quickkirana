@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Figtree";
+    --font-body: "Plus Jakarta Sans";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.5rem;
+
+    /* Blinkit light theme */
+    --background: 0.995 0.002 260;
+    --foreground: 0.12 0.015 260;
+    --card: 1.0 0.0 0;
+    --card-foreground: 0.12 0.015 260;
+    --popover: 1.0 0.0 0;
+    --popover-foreground: 0.12 0.015 260;
+
+    /* Yellow primary (Blinkit #F9C22E) */
+    --primary: 0.79 0.29 87;
+    --primary-foreground: 0.12 0.02 60;
+
+    --secondary: 0.96 0.008 260;
+    --secondary-foreground: 0.25 0.01 260;
+    --muted: 0.96 0.006 260;
+    --muted-foreground: 0.52 0.012 260;
+
+    /* Green accent (Blinkit #0C831F) */
+    --accent: 0.42 0.27 138;
+    --accent-foreground: 0.99 0.002 260;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.99 0.002 260;
+
+    --border: 0.92 0.008 260;
+    --input: 0.96 0.006 260;
+    --ring: 0.79 0.29 87;
+
+    --chart-1: 0.42 0.27 138;
+    --chart-2: 0.79 0.29 87;
+    --chart-3: 0.68 0.18 40;
+    --chart-4: 0.55 0.22 25;
+    --chart-5: 0.5 0.2 210;
+
+    --sidebar: 0.99 0.002 260;
+    --sidebar-foreground: 0.12 0.015 260;
+    --sidebar-primary: 0.79 0.29 87;
+    --sidebar-primary-foreground: 0.12 0.02 60;
+    --sidebar-accent: 0.96 0.008 260;
+    --sidebar-accent-foreground: 0.25 0.01 260;
+    --sidebar-border: 0.92 0.008 260;
+    --sidebar-ring: 0.79 0.29 87;
+
+    --success: 0.42 0.27 138;
+    --success-foreground: 0.99 0.002 260;
+    --warning: 0.72 0.18 85;
+    --warning-foreground: 0.12 0.02 85;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer components {
+  .transition-smooth {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-clean {
+    @apply bg-card border border-border rounded-xl shadow-card;
+  }
+
+  .card-clean-hover {
+    @apply card-clean transition-smooth hover:shadow-elevated hover:-translate-y-0.5;
+  }
+
+  .badge-yellow {
+    @apply inline-flex items-center rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-primary-foreground;
+  }
+
+  .badge-green {
+    @apply inline-flex items-center rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-accent-foreground;
+  }
+
+  .category-bubble {
+    @apply inline-flex flex-col items-center gap-1.5 rounded-2xl px-3 py-2 text-center text-xs font-semibold transition-smooth cursor-pointer select-none;
+  }
+
+  .category-bubble-inactive {
+    @apply category-bubble bg-card border border-border text-foreground hover:border-primary/40 hover:bg-primary/5;
+  }
+
+  .category-bubble-active {
+    @apply category-bubble bg-primary text-primary-foreground border border-primary shadow-sm;
+  }
+
+  .skeleton-loader {
+    @apply animate-pulse bg-muted rounded-xl;
+  }
+
+  .delivery-promise {
+    @apply flex items-center gap-3 rounded-2xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground;
+  }
+
+  .bottom-nav-item {
+    @apply flex flex-col items-center justify-center gap-0.5 py-2 px-3 text-[10px] font-semibold transition-smooth cursor-pointer;
+  }
+
+  .bottom-nav-item-active {
+    @apply bottom-nav-item text-accent;
+  }
+
+  .bottom-nav-item-inactive {
+    @apply bottom-nav-item text-muted-foreground hover:text-foreground;
+  }
+
+  .btn-add {
+    @apply bg-accent text-accent-foreground text-xs font-bold px-4 py-1.5 rounded-lg transition-smooth hover:bg-accent/90 active:scale-95;
+  }
+
+  .btn-add-outline {
+    @apply border-2 border-accent text-accent text-xs font-bold px-3 py-1 rounded-lg transition-smooth hover:bg-accent/10 active:scale-95;
+  }
+}
+
+@layer utilities {
+  .shadow-card {
+    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.07);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 8px 20px 0 rgba(0, 0, 0, 0.11);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

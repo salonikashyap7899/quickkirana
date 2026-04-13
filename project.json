@@ -1,0 +1,32 @@
+{
+  "overview": "QuickKirana is a Blinkit-style quick-commerce store for Indian kiryana shops, featuring instant product search, admin dashboard, 10-minute delivery promise, and a bright yellow/green UI with category bubbles, bottom navigation, and global product discovery via Open Food Facts API.",
+  "features": [
+    "Blinkit-style bright yellow/green light theme",
+    "Instant product search with dropdown results",
+    "Global product search via Open Food Facts API",
+    "Admin dashboard: orders, products, stock analysis",
+    "Category bubble navigation with horizontal scroll",
+    "10-minute delivery promise banner",
+    "Bottom navigation bar on mobile",
+    "Reorder section with last purchases",
+    "Popular brands section",
+    "Discount/offer badges on product cards",
+    "Skeleton loaders for all sections",
+    "Address/location selector in header",
+    "Offers and deals section",
+    "Hindi/English language toggle",
+    "Cart persistence with localStorage"
+  ],
+  "category": "ecommerce",
+  "tags": [
+    "quick-commerce",
+    "grocery",
+    "blinkit",
+    "india",
+    "admin",
+    "search",
+    "react",
+    "motoko"
+  ],
+  "last_updated": "2026-04-13T05:07:57.791Z"
+}

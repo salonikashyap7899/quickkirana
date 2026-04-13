@@ -1,0 +1,188 @@
+// Version: 1.0.0
+type AiDecision__259333154 = {#Approved; #Flagged};
+type DailySummary__448898235 =
+  {
+    created_at : Timestamp__1013906815;
+    date : Text;
+    generated_pos : Text;
+    insights_hindi : Text;
+    stock_alerts : [StockAlert__747739286];
+    summary_hindi : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DeliveryType__684589944 = {#Delivery; #Pickup};
+type GlobalProduct__735867382 =
+  {
+    brand : Text;
+    category : Text;
+    id : Text;
+    imageUrl : Text;
+    ingredientsText : Text;
+    name : Text;
+    nutriscoreGrade : Text;
+    quantity : Text
+  };
+type GlobalSearchResult__202469218 =
+  {
+    page : Nat;
+    pageCount : Nat;
+    products : [GlobalProduct__735867382];
+    total : Nat
+  };
+type HttpHeader__1040077135 = {name : Text; value : Text};
+type HttpRequest__356765859 =
+  {
+    body : ?Blob;
+    headers : [HttpHeader__1040077135];
+    max_response_bytes : ?Nat64;
+    method : {#get; #head; #post};
+    transform :
+      ?{
+         context : Blob;
+         function :
+           shared {
+                    context : Blob;
+                    response :
+                      {
+                        body : Blob;
+                        headers : [HttpHeader__1040077135];
+                        status : Nat
+                      }
+                  } ->
+             async
+               {
+                 body : Blob;
+                 headers : [HttpHeader__1040077135];
+                 status : Nat
+               }
+       };
+    url : Text
+  };
+type HttpResponse__158327835 =
+  {body : Blob; headers : [HttpHeader__1040077135]; status : Nat};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OrderInternal__712113670 =
+  {
+    var ai_decision : ?AiDecision__259333154;
+    var ai_reasoning : ?Text;
+    created_at : Timestamp__1013906815;
+    customer_email : Text;
+    customer_name : Text;
+    customer_phone : Text;
+    var delivered_at : ?Timestamp__1013906815;
+    delivery_address : Text;
+    delivery_charge : Nat;
+    delivery_type : DeliveryType__684589944;
+    items : [OrderItem__556085117];
+    notes : Text;
+    order_ref : Text;
+    var payment_link : ?Text;
+    var shipped_at : ?Timestamp__1013906815;
+    var shipping_partner : ?Text;
+    var status : OrderStatus__1063889243;
+    subtotal : Nat;
+    total : Nat;
+    var tracking_number : ?Text
+  };
+type OrderItem__556085117 =
+  {name : Text; price : Nat; product_id : Nat; quantity : Nat};
+type OrderStatus__1063889243 =
+  {#Accepted; #Delivered; #Paid; #Pending; #Rejected; #Shipped; #Verified};
+type OtpState__883538923 =
+  {
+    var attempts : Nat;
+    created_at : Timestamp__1013906815;
+    email : Text;
+    var last_resend_at : ?Timestamp__1013906815;
+    order_ref : Text;
+    otp : Text;
+    var resends : Nat
+  };
+type Product__160504132 =
+  {
+    active : Bool;
+    category : Text;
+    description : Text;
+    emoji : Text;
+    id : Nat;
+    min_qty : Nat;
+    name : Text;
+    price : Nat;
+    stock_qty : Nat
+  };
+type RateLimitEntry__146162160 =
+  {
+    var count : Nat;
+    endpoint : Text;
+    ip : Text;
+    window_start : Timestamp__1013906815
+  };
+type SearchCacheEntry__844523877 =
+  {cachedAt : Int; result : GlobalSearchResult__202469218};
+type StockAlert__747739286 =
+  {
+    current_qty : Nat;
+    min_qty : Nat;
+    product_id : Nat;
+    product_name : Text;
+    urgency : Text
+  };
+type Timestamp__1013906815 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+actor {
+  stable IC :
+    actor {
+      http_request :
+        shared HttpRequest__356765859 -> async HttpResponse__158327835
+    };
+  stable adminPrincipal : Principal;
+  stable nextOrderSeq :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextProductId :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable orders :
+    {
+      var root : Node__46230540<Text, OrderInternal__712113670>;
+      var size : Nat__490723111
+    };
+  stable otpStore :
+    {
+      var root : Node__46230540<Text, OtpState__883538923>;
+      var size : Nat__490723111
+    };
+  stable products :
+    {
+      var root : Node__46230540<Nat, Product__160504132>;
+      var size : Nat__490723111
+    };
+  stable rateLimits :
+    {
+      var root : Node__46230540<Text, RateLimitEntry__146162160>;
+      var size : Nat__490723111
+    };
+  stable searchCache :
+    {
+      var root : Node__46230540<Text, SearchCacheEntry__844523877>;
+      var size : Nat__490723111
+    };
+  stable summaries :
+    {
+      var root : Node__46230540<Text, DailySummary__448898235>;
+      var size : Nat__490723111
+    }
+};

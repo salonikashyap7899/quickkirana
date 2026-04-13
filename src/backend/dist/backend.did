@@ -1,0 +1,181 @@
+type VerifyOtpResult = 
+ record {
+   attempts_remaining: opt nat;
+   error: opt text;
+   ok: bool;
+ };
+type Timestamp = int;
+type StockAlert = 
+ record {
+   current_qty: nat;
+   min_qty: nat;
+   product_id: nat;
+   product_name: text;
+   urgency: text;
+ };
+type SimpleResult = 
+ record {
+   error: opt text;
+   ok: bool;
+ };
+type ResendOtpResult = 
+ record {
+   cooldown_seconds: opt nat;
+   error: opt text;
+   ok: bool;
+ };
+type ProductWithRelated = 
+ record {
+   product: Product;
+   related: vec Product;
+ };
+type ProductInput = 
+ record {
+   category: text;
+   description: text;
+   emoji: text;
+   min_qty: nat;
+   name: text;
+   price: nat;
+   stock_qty: nat;
+ };
+type Product = 
+ record {
+   active: bool;
+   category: text;
+   description: text;
+   emoji: text;
+   id: nat;
+   min_qty: nat;
+   name: text;
+   price: nat;
+   stock_qty: nat;
+ };
+type PlaceOrderResult = 
+ record {
+   error: opt text;
+   ok: bool;
+   order_ref: text;
+ };
+type OrderStatus = 
+ variant {
+   Accepted;
+   Delivered;
+   Paid;
+   Pending;
+   Rejected;
+   Shipped;
+   Verified;
+ };
+type OrderItemInput = 
+ record {
+   product_id: nat;
+   quantity: nat;
+ };
+type OrderItem = 
+ record {
+   name: text;
+   price: nat;
+   product_id: nat;
+   quantity: nat;
+ };
+type Order = 
+ record {
+   ai_decision: opt AiDecision;
+   ai_reasoning: opt text;
+   created_at: Timestamp;
+   customer_email: text;
+   customer_name: text;
+   customer_phone: text;
+   delivered_at: opt Timestamp;
+   delivery_address: text;
+   delivery_charge: nat;
+   delivery_type: DeliveryType;
+   items: vec OrderItem;
+   notes: text;
+   order_ref: text;
+   payment_link: opt text;
+   shipped_at: opt Timestamp;
+   shipping_partner: opt text;
+   status: OrderStatus;
+   subtotal: nat;
+   total: nat;
+   tracking_number: opt text;
+ };
+type GlobalSearchResult = 
+ record {
+   page: nat;
+   pageCount: nat;
+   products: vec GlobalProduct;
+   total: nat;
+ };
+type GlobalProduct = 
+ record {
+   brand: text;
+   category: text;
+   id: text;
+   imageUrl: text;
+   ingredientsText: text;
+   name: text;
+   nutriscoreGrade: text;
+   quantity: text;
+ };
+type DeliveryType = 
+ variant {
+   Delivery;
+   Pickup;
+ };
+type DashboardResult = 
+ record {
+   critical_stock: nat;
+   flagged_orders: nat;
+   total_orders_today: nat;
+   total_revenue_today: nat;
+ };
+type DailySummary = 
+ record {
+   created_at: Timestamp;
+   date: text;
+   generated_pos: text;
+   insights_hindi: text;
+   stock_alerts: vec StockAlert;
+   summary_hindi: text;
+ };
+type AnalyzeStockResult = 
+ record {
+   error: opt text;
+   ok: bool;
+   summary: opt DailySummary;
+ };
+type AiDecision = 
+ variant {
+   Approved;
+   Flagged;
+ };
+service : {
+  adminAcceptOrder: (order_ref: text) -> (SimpleResult);
+  adminAddProduct: (product: ProductInput) -> (nat);
+  adminAnalyzeStock: () -> (AnalyzeStockResult);
+  adminDeliverOrder: (order_ref: text) -> (SimpleResult);
+  adminGetDashboard: () -> (DashboardResult) query;
+  adminGetOrders: (status_filter: opt text) -> (vec Order);
+  adminRejectOrder: (order_ref: text, reason: text) -> (SimpleResult);
+  adminShipOrder: (order_ref: text, shipping_partner: text, tracking_number:
+   text) -> (SimpleResult);
+  adminUpdateProduct: (id: nat, active: bool, stock_qty: opt nat, price:
+   opt nat) -> (bool);
+  getProduct: (id: nat) -> (opt ProductWithRelated) query;
+  getProducts: () -> (vec Product) query;
+  placeOrder: (name: text, email: text, phone: text, address: text, notes:
+   text, items: vec OrderItemInput, delivery_type: text) ->
+   (PlaceOrderResult);
+  resendOtp: (order_ref: text) -> (ResendOtpResult);
+  runStockAnalysis: () -> (DailySummary);
+  searchGlobalProducts: (searchQuery: text, page: nat) ->
+   (variant {
+      err: text;
+      ok: GlobalSearchResult;
+    });
+  trackOrder: (order_ref: text) -> (opt Order) query;
+  verifyOtp: (order_ref: text, otp: text) -> (VerifyOtpResult);
+}
